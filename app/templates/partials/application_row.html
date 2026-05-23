@@ -1,0 +1,33 @@
+<tr class="hover:bg-gray-50">
+    <td class="px-6 py-3">{{ application.position }}</td>
+    <td class="px-6 py-3">{{ application.company_name }}</td>
+    <td class="px-6 py-3">
+        <span class="px-2 py-1 rounded-full text-xs font-medium
+            {% if application.status == 'Applied' %} bg-blue-100 text-blue-700
+            {% elif application.status == 'Interview' %} bg-yellow-100 text-yellow-700
+            {% elif application.status == 'Offer' %} bg-green-100 text-green-700
+            {% elif application.status == 'Rejected' %} bg-red-100 text-red-700
+            {% else %} bg-gray-100 text-gray-700 {% endif %}">
+            {{ application.status }}
+        </span>
+    </td>
+    <td class="px-6 py-3">{{ application.applied_date.strftime('%Y-%m-%d') if application.applied_date else '' }}</td>
+    <td class="px-6 py-3 flex gap-2">
+        <button hx-get="/applications/{{ application.id }}/edit"
+                hx-target="closest tr"
+                hx-swap="outerHTML"
+                class="text-blue-600 hover:underline text-sm">Edit</button>
+        
+                <button hx-delete="/applications/{{ application.id }}/delete"
+                hx-target="closest tr"
+                hx-swap="outerHTML"
+                class="text-red-500 hover:underline text-sm">Delete</button>
+
+        <!-- {% if application.apply_url %}
+        <form method="post" action="/applications/{{ application.id }}/apply" style="display: inline;"  >
+            <button type="submit" class="text-green-600 hover:underline text-sm">Apply</button>
+        </form>
+        {% endif %} -->
+
+    </td>
+</tr>

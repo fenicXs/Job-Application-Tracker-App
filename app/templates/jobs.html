@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-2xl font-bold mb-4">Job Leads</h2>
+
+<div class="bg-white rounded-xl shadow overflow-hidden">
+    <table class="w-full text-sm text-left text-gray-700">
+        <thead class="bg-gray-50 text-xs uppercase text-gray-500">
+            <tr>
+                <th class="px-6 py-3">Position</th>
+                <th class="px-6 py-3">Company</th>
+                <th class="px-6 py-3">Added</th>
+                <th class="px-6 py-3">Actions</th>
+            </tr>
+        </thead>
+        <tbody id="leads-table" class="divide-y divide-gray-100">
+            {% for lead in leads %}
+            <tr id="lead-{{ lead.id }}" class="hover:bg-gray-50">
+                <td class="px-6 py-3">{{ lead.position }}</td>
+                <td class="px-6 py-3">{{ lead.company_name }}</td>
+                <td class="px-6 py-3">{{ lead.added_at.strftime('%Y-%m-%d') if lead.added_at else '' }}</td>
+                <td class="px-6 py-3 flex gap-3">
+                    <!-- <a hx-post="/jobs/{{ lead.id }}/apply"
+                            hx-target="#lead-{{ lead.id }}"
+                            hx-swap="outerHTML"
+                            href="{{ lead.apply_url }}" target="_blank"
+                            class="text-yellow-500 hover:underline">Apply</a> -->
+
+                    <a href="{{ lead.apply_url }}" target="_blank"
+                        onclick="fetch('/jobs/{{ lead.id }}/apply', {method: 'POST'})"
+                        class="text-green-600 hover:underline font-medium">Apply</a>
+                    
+                    <button hx-post="/jobs/{{ lead.id }}/applied"
+                            hx-target="#lead-{{ lead.id }}"
+                            hx-swap="outerHTML"
+                            class="text-blue-500 hover:underline">Applied</button>
+
+                    <button hx-delete="/jobs/{{ lead.id }}/dismiss"
+                            hx-target="#lead-{{ lead.id }}"
+                            hx-swap="outerHTML"
+                            class="text-red-500 hover:underline">Dismiss</button>
+                </td>
+            </tr>
+            {% endfor %}
+            {% if not leads %}
+            <tr>
+                <td colspan="4" class="px-6 py-8 text-center text-gray-400">No job leads yet. Run the N8N scraper to fetch new ones.</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

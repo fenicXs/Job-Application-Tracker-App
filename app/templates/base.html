@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>{% block title %}Job Application Tracker{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <nav class="bg-blue-600 text-white px-6 py-4 shadow flex items-center justify-between">
+        <h1 class="text-xl font-bold">Job Application Tracker</h1>
+        <div class="flex gap-6 text-sm font-medium">
+            <a href="/" class="hover:underline">Applications</a>
+            <a href="/jobs" class="hover:underline">Job Leads</a>
+        </div>
+    </nav>
+    <main class="max-w-5xl mx-auto mt-8 px-4">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
+

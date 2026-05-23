@@ -1,0 +1,27 @@
+<div class="grid grid-cols-5 gap-4 mb-6">
+    <div class="bg-white rounded-lg shadow p-4 text-center">
+        <p class="text-2xl font-bold text-gray-700">{{ total }}</p>
+        <p class="text-sm text-gray-500">Total</p>
+    </div>
+
+    <div class="bg-blue-100 rounded-lg shadow p-4 text-center">
+        <p class="text-2xl font-bold text-blue-700">{{ by_status.get("Applied", 0) }}</p>
+        <p class="text-sm text-blue-500">Applied</p>
+    </div>
+
+    <div class="bg-yellow-100 rounded-lg shadow p-4 text-center">
+        <p class="text-2xl font-bold text-yellow-700">{{ by_status.get("Interview", 0) }}</p>
+        <p class="text-sm text-yellow-500">Interview</p>
+    </div>
+
+    <div class="bg-green-100 rounded-lg shadow p-4 text-center">
+        <p class="text-2xl font-bold text-green-700">{{ by_status.get("Offer", 0) }}</p>
+        <p class="text-sm text-green-500">Offer</p>
+    </div>
+
+    <div class="bg-red-100 rounded-lg shadow p-4 text-center">
+        <p class="text-2xl font-bold text-red-700">{{ by_status.get("Rejected", 0) }}</p>
+        <p class="text-sm text-red-500">Rejected</p>
+    </div>
+
+</div>

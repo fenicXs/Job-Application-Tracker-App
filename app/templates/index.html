@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Add Application Form -->
+<div class="bg-white rounded-lg shadow p-6 mb-6">
+    <h2 class="text-lg font-semibold text-gray-700 mb-4">Add New Application</h2>
+    <form hx-post="/applications/" hx-target="#applications-table tbody" hx-swap="beforeend"
+          class="flex flex-wrap gap-3 items-end">
+        <div class="flex flex-col">
+            <label class="text-sm text-gray-500 mb-1">Position</label>
+            <input type="text" name="position" placeholder="e.g. Backend Engineer" required
+                   class="border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+        <div class="flex flex-col">
+            <label class="text-sm text-gray-500 mb-1">Company</label>
+            <input type="text" name="company_name" placeholder="e.g. Google" required
+                   class="border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+        <div class="flex flex-col">
+            <label class="text-sm text-gray-500 mb-1">Status</label>
+            <select name="status" class="border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+                <option value="Applied">Applied</option>
+                <option value="Interview">Interview</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+        </div>
+        <div class="flex flex-col">
+            <label class="text-sm text-gray-500 mb-1">Applied Date</label>
+            <input type="date" name="applied_date"
+                   class="border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+        <button type="submit"
+                class="bg-blue-600 text-white px-4 py-2 rounded text-sm hover:bg-blue-700 transition">
+            + Add
+        </button>
+    </form>
+</div>
+
+<!-- Statistics Cards -->
+<div id="stats-card" hx-get="/stats" hx-trigger="load" hx-swap="innerHTML"></div>
+
+<!-- Applications Table -->
+<div class="bg-white rounded-lg shadow overflow-hidden">
+    <table id="applications-table" class="w-full text-sm text-left">
+        <thead class="bg-gray-50 text-gray-600 uppercase text-xs">
+            <tr>
+                <th class="px-6 py-3">Position</th>
+                <th class="px-6 py-3">Company</th>
+                <th class="px-6 py-3">Status</th>
+                <th class="px-6 py-3">Applied Date</th>
+                <th class="px-6 py-3">Actions</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+            {% for application in applications %}
+            <tr class="hover:bg-gray-50">
+                <td class="px-6 py-3">{{ application.position }}</td>
+                <td class="px-6 py-3">{{ application.company_name }}</td>
+                <td class="px-6 py-3">
+                    <span class="px-2 py-1 rounded-full text-xs font-medium
+                        {% if application.status == 'Applied' %} bg-blue-100 text-blue-700
+                        {% elif application.status == 'Interview' %} bg-yellow-100 text-yellow-700
+                        {% elif application.status == 'Offer' %} bg-green-100 text-green-700
+                        {% elif application.status == 'Rejected' %} bg-red-100 text-red-700
+                        {% else %} bg-gray-100 text-gray-700 {% endif %}">
+                        {{ application.status }}
+                    </span>
+                </td>
+                <td class="px-6 py-3">{{ application.applied_date.strftime('%Y-%m-%d') if application.applied_date else '' }}</td>
+                <td class="px-6 py-3 flex gap-2">
+                    <button hx-get="/applications/{{ application.id }}/edit"
+                            hx-target="closest tr"
+                            hx-swap="outerHTML"
+                            class="text-blue-600 hover:underline text-sm">Edit</button>
+                    <button hx-delete="/applications/{{ application.id }}/delete"
+                            hx-target="closest tr"
+                            hx-swap="outerHTML"
+                            class="text-red-500 hover:underline text-sm">Delete</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

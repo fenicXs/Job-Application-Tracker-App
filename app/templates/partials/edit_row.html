@@ -1,0 +1,28 @@
+<tr id="edit-row-{{ application.id }}" class="bg-blue-50">
+    <td class="px-4 py-2"><input type="text" name="position" value="{{ application.position }}"
+        class="border border-gray-300 rounded px-2 py-1 text-sm w-full focus:outline-none focus:ring-2 focus:ring-blue-400"></td>
+    <td class="px-4 py-2"><input type="text" name="company_name" value="{{ application.company_name }}"
+        class="border border-gray-300 rounded px-2 py-1 text-sm w-full focus:outline-none focus:ring-2 focus:ring-blue-400"></td>
+    <td class="px-4 py-2">
+        <select name="status" class="border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <option {% if application.status == 'Applied' %}selected{% endif %}>Applied</option>
+            <option {% if application.status == 'Interview' %}selected{% endif %}>Interview</option>
+            <option {% if application.status == 'Offer' %}selected{% endif %}>Offer</option>
+            <option {% if application.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+        </select>
+    </td>
+    <td class="px-4 py-2"><input type="date" name="applied_date"
+        value="{{ application.applied_date.strftime('%Y-%m-%d') if application.applied_date else '' }}"
+        class="border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"></td>
+    <td class="px-4 py-2 flex gap-2">
+        <button hx-post="/applications/{{ application.id }}/update"
+                hx-include="closest tr"
+                hx-target="closest tr"
+                hx-swap="outerHTML"
+                class="bg-green-500 text-white px-3 py-1 rounded text-sm hover:bg-green-600">Save</button>
+        <button hx-get="/applications/{{ application.id }}/cancel"
+                hx-target="closest tr"
+                hx-swap="outerHTML"
+                class="bg-gray-400 text-white px-3 py-1 rounded text-sm hover:bg-gray-500">Cancel</button>
+    </td>
+</tr>

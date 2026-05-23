@@ -1,0 +1,271 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+% \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+%   \textbf{\href{http://sourabhbajaj.com/}{\Large Sourabh Bajaj}} & Email : \href{mailto:sourabh@sourabhbajaj.com}{sourabh@sourabhbajaj.com}\\
+%   \href{http://sourabhbajaj.com/}{http://www.sourabhbajaj.com} & Mobile : +1-123-456-7890 \\
+% \end{tabular*}
+
+\begin{center}
+    \textbf{\Huge \scshape Pradeep Krishnamoorthy} \\ \vspace{1pt}
+    \small 480-720-9275 $|$ \href{mailto:x@x.com}{\underline{pradepkrishna238@gmail.com}} $|$ 
+    \href{https://linkedin.com/in/pradeep-k238}{\underline{linkedin.com/in/pradeep-k238}} $|$
+    \href{https://github.com/fenicXs}{\underline{github.com/fenicXs}}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Arizona State University}{Tempe, AZ}
+      {Master of Science in Computer Science | GPA: 4.00}{Aug 2025 -- May 2027}
+    \resumeSubheading
+      {Dayananda Sagar University}{Bangalore, INDIA}
+      {Bachelors of Technology in Computer Science, AI\&ML | GPA: 3.15}{Oct 2021 -- May 2025}
+  \resumeSubHeadingListEnd
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {AI-Integrated Software Developer Intern}{Feb 2025 -- May 2025}
+      {SwiftAnt IT Solutions}{Hosur, INDIA}
+      \resumeItemListStart
+        \resumeItem{Integrated a GPT-4.1-mini recommendation engine converting natural language queries into ranked match scores; monitored real-time response latency, user satisfaction, and recommendation CTR via reactive data streams}
+        \resumeItem{Cleaned and preprocessed structured booking datasets to engineer demand forecasting models, occupancy heatmaps, and revenue-by-segment analytics supporting 14-day predictive demand summaries}
+        \resumeItem{Collaborated with a cross-functional engineering team to deploy a full-stack inventory platform with dynamic filtering, real-time availability, and secure user authentication at 2.4s average API response}
+      \resumeItemListEnd
+      
+% -----------Multiple Positions Heading-----------
+%    \resumeSubSubheading
+%     {Software Engineer I}{Oct 2014 - Sep 2016}
+%     \resumeItemListStart
+%        \resumeItem{Apache Beam}
+%          {Apache Beam is a unified model for defining both batch and streaming data-parallel processing pipelines}
+%     \resumeItemListEnd
+%    \resumeSubHeadingListEnd
+%-------------------------------------------
+
+    % \resumeSubheading
+    %   {Information Technology Support Specialist}{Sep. 2018 -- Present}
+    %   {Southwestern University}{Georgetown, TX}
+    %   \resumeItemListStart
+    %     \resumeItem{Communicate with managers to set up campus computers used on campus}
+    %     \resumeItem{Assess and troubleshoot computer problems brought by students, faculty and staff}
+    %     \resumeItem{Maintain upkeep of computers, classroom equipment, and 200 printers across campus}
+    % \resumeItemListEnd
+
+    % \resumeSubheading
+    %   {Artificial Intelligence Research Assistant}{May 2019 -- July 2019}
+    %   {Southwestern University}{Georgetown, TX}
+    %   \resumeItemListStart
+    %     \resumeItem{Explored methods to generate video game dungeons based off of \emph{The Legend of Zelda}}
+    %     \resumeItem{Developed a game in Java to test the generated dungeons}
+    %     \resumeItem{Contributed 50K+ lines of code to an established codebase via Git}
+    %     \resumeItem{Conducted  a human subject study to determine which video game dungeon generation technique is enjoyable}
+    %     \resumeItem{Wrote an 8-page paper and gave multiple presentations on-campus}
+    %     \resumeItem{Presented virtually to the World Conference on Computational Intelligence}
+    %   \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Enterprise Procurement Copilot} $|$ \emph{RAG, LangGraph, FAISS, DuckDB, FastAPI}}{Feb 2026 -- March 2026}
+          \resumeItemListStart
+            \resumeItem{Engineered a multi-pipeline AI system routing queries across RAG, NL-to-SQL, and Knowledge Graph pipelines via LangGraph orchestrator — 90.5\% intent accuracy, 100\% answer rate}
+            \resumeItem{Built a FAISS vector index (8,229 chunks, 1,536-dim embeddings) and a 127K-triple knowledge graph from FAR regulations, achieving 84\% keyword recall and 79\% groundedness across 42 eval questions}
+            \resumeItem{Developed a safety-validated SQL layer over 5,000 federal contracts with sentence-level hallucination verification, served via a FastAPI REST endpoint}
+            % \resumeItem{Collaborated with Minecraft server administrators to suggest features and get feedback about the plugin}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Wheat Rust Disease Forecasting} $|$ \emph{Python, scikit-learn, SHAP, ERA5, MODIS NDVI}}{Jan 2026 -- March 2026}
+          \resumeItemListStart
+            \resumeItem{Achieved AUC-ROC of 0.833/0.719/0.798 (stem/stripe/leaf rust) using XGBoost and Gradient Boosting with per-rust model selection, improving over the published baseline by up to +0.160 AUC on 13,500+ surveys}
+            \resumeItem{Engineered 30+ features from ERA5 climate reanalysis, MODIS NDVI, pathogen race regimes, and spatial-temporal lags; validated via LOYO-CV and spatial block CV with 7\% lower generalization gap}
+            \resumeItem{Applied SHAP TreeExplainer for interpretability, identifying latitude-altitude interactions and race pressure as dominant predictors for disease early warning}
+            % \resumeItem{Used Celery and Redis for asynchronous tasks}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Chest X-ray Analysis} $|$ \emph{Python, PyTorch, Timm, OpenCV}}{Oct 2025 -- Present}
+          \resumeItemListStart
+            \resumeItem{Curated and preprocessed clinical imaging datasets (ChestX-ray14, MIMIC) with label cleaning, normalization, and stratified splits; trained a multi-label Swin-B Transformer classifier achieving AUC of 0.829 and 0.81, meeting global benchmarks}
+            \resumeItem{Developed Faster-RCNN with Swin-B backbone for pulmonary nodule localization achieving FROC of 0.75 at 0.5 FP/image and mAP40 of 0.45 on the Node21 challenge}
+            \resumeItem{Built a Pneumothorax semantic segmentation pipeline using Swin-B and UPerNet with progressive training and triplet thresholding, achieving 0.8552 DICE on the SIIM-ACR benchmark}
+          \resumeItemListEnd
+      % \resumeProjectHeading
+      %     {\textbf{NYC 311 Service Intelligence Pipeline} $|$ \emph{Python, EDA, Git}}{Dec 2025 -- Jan 2026}
+      %     \resumeItemListStart
+      %       \resumeItem{Built an end-to-end NYC 311 pipeline with incremental API ingest, raw-to-clean lineage, metadata dictionary, and stateful checkpoints for reproducible analyses}
+      %       \resumeItem{Delivered robust data-quality and EDA layer (missingness, duplicates, timestamp integrity, drift) plus visuals and a dashboard showing backlog trends, geospatial hotspots, and SLA risk}
+      %       \resumeItem{Trained time-aware XGBoost models for resolution hours and SLA breach (R² ~0.60, ROC-AUC ~0.94 on a recent 200k slice) with embedded explainability: feature importances, ROC/PR curves, residual diagnostics}
+      %       % \resumeItem{Collaborated with Minecraft server administrators to suggest features and get feedback about the plugin}
+      %     \resumeItemListEnd
+      % \resumeProjectHeading
+      %     {\textbf{Real-time Object Detection} $|$ \emph{Python, ONNX, TensorRT}}{Dec 2025 -- Jan 2026}
+      %     \resumeItemListStart
+      %       \resumeItem{Built and evaluated YOLOv8s on VisDrone; achieved mAP50 0.482 and mAP50–95 0.285 (imgsz 960)}
+      %       \resumeItem{Developed a reproducible video inference pipeline; tuned confidence and selected conf=0.50 (F1=0.643) for balanced precision/recall}
+      %       \resumeItem{Deployed end-to-end via ONNX → TensorRT (FP16) → DeepStream, with Git/GitHub for experiment tracking}
+      %       % \resumeItem{Collaborated with Minecraft server administrators to suggest features and get feedback about the plugin}
+      %     \resumeItemListEnd
+      % \resumeProjectHeading
+      %     {\textbf{Crop Disease Analysis with Treatment Recommendation} $|$ \emph{Python, YOLO, NLP}}{Sep 2025 -- Jan 2026}
+      %     \resumeItemListStart
+      %       \resumeItem{Manually annotated the sorghum crop disease dataset using Roboflow platform and trained YOLOv11 object detection model to detect and localize the disease present in the crop and localize with an mAP of 0.86}
+      %       \resumeItem{Built NVIDIA SegFormer\_B0 semantic segmentation pipeline to segment diseased area with an IoU of 0.81}
+      %       \resumeItem{Further integrated Mistral-7B LLM to generate treatment recommendations from model outputs}
+      %       % \resumeItem{Collaborated with Minecraft server administrators to suggest features and get feedback about the plugin}
+      %     \resumeItemListEnd
+      % \resumeProjectHeading
+      %     {\textbf{Explainable Diabetes Risk Prediction} $|$ \emph{Python, XGBoost, SHAP}}{Sep 2024 -- Oct 2024}
+      %     \resumeItemListStart
+      %       \resumeItem{Built an XGBoost classifier on the Kaggle diabetes dataset, achieving ~97\% test accuracy while keeping the feature set lean (6 clinical indicators)}
+      %       \resumeItem{Implemented SHAP-based global and local explanations to surface top risk drivers (HbA1c, blood glucose), boosting model transparency for clinical review}
+      %       \resumeItem{Delivered end-to-end EDA and evaluation (correlation heatmaps, loss curves, confusion matrix, classification report) and packaged reproducible visuals for stakeholder readiness}
+      %       % \resumeItem{Collaborated with Minecraft server administrators to suggest features and get feedback about the plugin}
+      %     \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+
+%
+%-----------CERTIFICATIONS-----------
+\section{Certifications}
+
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{IBM - Retrieval-Augmented Generation for Enhanced AI Outputs} $|$ \href{https://skills.yourlearning.ibm.com/certificate/share/06ce0e695dewogICJvYmplY3RJZCIgOiAiUExBTi1FQTlBNDI1OUY1OEIiLAogICJsZWFybmVyQ05VTSIgOiAiNzE1MjI0MVJFRyIsCiAgIm9iamVjdFR5cGUiIDogIkFDVElWSVRZIgp924bffea07a-10}{\underline{Link}} $|$ \href{https://www.credly.com/go/FaxMLcRX}{\underline{Verify}}\hspace{1in}{9 March 2026}
+
+     \textbf{IBM - Generative AI Essentials: Using LLMs to Work with Data} $|$ \href{https://skills.yourlearning.ibm.com/certificate/share/127e3fbf13ewogICJvYmplY3RUeXBlIiA6ICJBQ1RJVklUWSIsCiAgIm9iamVjdElkIiA6ICJQTEFOLUQwRjEyOTc2RDgxQSIsCiAgImxlYXJuZXJDTlVNIiA6ICI3MTUyMjQxUkVHIgp99505947154-10}{\underline{Link}} $|$ \href{https://www.credly.com/go/bVH0BM1f}{\underline{Verify}}\hspace{1.2in}{26 Feb 2026}
+     }}
+\end{itemize}
+
+
+%
+%-----------PROGRAMMING SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages and OS}{: Python, Java, C, SQL, JavaScript, TypeScript, HTML/CSS, Windows, Linux, Ubuntu} \\
+     \textbf{AI Tools}{: Google Colab, Matlab, Kaggle, VS Code, Visual Studio, PyCharm, GCP, Azure} \\
+     \textbf{Libraries}{: PyTorch, JAX, TensorFlow, timm, Keras, pySpark, pandas, NumPy, Matplotlib, scikit-learn, SHAP}\\
+     \textbf{NLP}{: LLM, LangChain, LangGraph, FAISS, RAG, Data Governance and Evaluation, Model monitoring }\\
+     \textbf{Data and APIs}{: Roboflow, COCO, DuckDB, FastAPI, REST API, Bytez API}\\
+     \textbf{Deployment}{: DeepStream, ONNX, FP32, FP16, INT8, TensorRT, Docker, Git, pytest} \\
+    }}
+ \end{itemize}
+
+
+%-------------------------------------------
+\end{document}
